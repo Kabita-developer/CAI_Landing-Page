@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { MousePointerClick, ShieldCheck, Zap } from 'lucide-react';
 import { Typewriter } from 'react-simple-typewriter';
+import NetworkBackground from './NetworkBackground';
 
 const TypingText = () => {
     const staticText = 'Empowering the Future with';
@@ -32,6 +33,9 @@ const TypingText = () => {
 const Hero = () => {
     return (
         <section className="relative min-h-screen pt-32 pb-20 overflow-hidden flex items-center bg-dark">
+            {/* Animated Network Background */}
+            <NetworkBackground />
+
             {/* Background Shapes */}
             <div className="absolute top-[-10%] right-[-10%] w-[50%] h-[50%] bg-secondary/20 rounded-full blur-[120px] animate-pulse-soft"></div>
             <div className="absolute bottom-[-10%] left-[-10%] w-[40%] h-[40%] bg-accent/20 rounded-full blur-[100px] animate-float"></div>

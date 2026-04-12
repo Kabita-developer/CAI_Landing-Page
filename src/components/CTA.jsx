@@ -15,7 +15,7 @@ const CTA = () => {
                         </div>
                         <div className="text-white">
                             <p className="text-sm font-semibold opacity-80 uppercase tracking-widest mb-1">Call Us Now</p>
-                            <h3 className="text-2xl lg:text-3xl font-black">+123-555-0192</h3>
+                            <h3 className="text-2xl lg:text-3xl font-black">+91 8617318068</h3>
                         </div>
                     </div>
 

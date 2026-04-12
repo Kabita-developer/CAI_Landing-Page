@@ -1,31 +1,66 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Layout, Code2, BarChart3, ShieldEllipsis, ArrowRight } from 'lucide-react';
+import { Brain, Smartphone, Code2, Megaphone, ShoppingCart, Palette, TrendingUp, ArrowRight } from 'lucide-react';
+import digitalMarketingBg from '../assets/digital-marketing-bg.mp4';
+import aiSolutionsBg from '../assets/ai-solutions-bg.mp4';
+import webDevBg from '../assets/web-development-bg.mp4';
+import appDevBg from '../assets/app-development-bg.mp4';
+import ecommerceBg from '../assets/ecommerce-bg.mp4';
+import graphicsDesignBg from '../assets/graphics-design-bg.mp4';
+import graphicsBg from '../assets/graphics-bg.mp4';
+import seoAeoBg from '../assets/seo-aeo-bg.mp4';
+import ecommerceAnalyticsBg from '../assets/ecommerce-analytics-bg.mp4';
+import socialMediaBg from '../assets/social-media-growth-bg.mp4';
 
 const services = [
     {
-        title: "IT Consultancy",
-        desc: "Strategic guidance to bridge the gap between business and technology.",
-        icon: <Layout className="w-8 h-8" />,
-        color: "from-blue-500 to-blue-700"
+        title: "AI Solutions",
+        desc: "Smart AI automation and machine learning solutions.",
+        icon: <Brain className="w-8 h-8" />,
+        color: "from-blue-500 to-blue-700",
+        video: aiSolutionsBg
     },
     {
         title: "App Development",
-        desc: "Custom web and mobile applications engineered for performance.",
+        desc: "High-performance Android and iOS apps with seamless user experience.",
+        icon: <Smartphone className="w-8 h-8" />,
+        color: "from-purple-500 to-purple-700",
+        video: appDevBg
+    },
+    {
+        title: "Web Development",
+        desc: "We build fast, secure, and scalable websites tailored to your business.",
         icon: <Code2 className="w-8 h-8" />,
-        color: "from-purple-500 to-purple-700"
+        color: "from-pink-500 to-pink-700",
+        video: webDevBg
     },
     {
-        title: "Data Analysis",
-        desc: "Turn raw data into actionable insights with our expert analysis tools.",
-        icon: <BarChart3 className="w-8 h-8" />,
-        color: "from-pink-500 to-pink-700"
+        title: "Digital Marketing",
+        desc: "Social media, paid ads, and branding strategies that drive growth.",
+        icon: <Megaphone className="w-8 h-8" />,
+        color: "from-cyan-500 to-cyan-700",
+        video: digitalMarketingBg
     },
     {
-        title: "Database Security",
-        desc: "Protecting your most valuable assets with enterprise-grade security.",
-        icon: <ShieldEllipsis className="w-8 h-8" />,
-        color: "from-cyan-500 to-cyan-700"
+        title: "E-commerce Development",
+        desc: "Secure and scalable eCommerce solutions with seamless payment integration.",
+        icon: <ShoppingCart className="w-8 h-8" />,
+        color: "from-red-500 to-red-700",
+        video: ecommerceAnalyticsBg
+    },
+    {
+        title: "Graphics Design",
+        desc: "Logo design and visual branding for a strong identity.",
+        icon: <Palette className="w-8 h-8" />,
+        color: "from-green-500 to-green-700",
+        video: graphicsBg
+    },
+    {
+        title: "SEO & AEO Services",
+        desc: "SEO and AEO solutions to rank higher and drive organic traffic.",
+        icon: <TrendingUp className="w-8 h-8" />,
+        color: "from-teal-500 to-teal-700",
+        video: socialMediaBg
     }
 ];
 
@@ -60,21 +95,35 @@ const Services = () => {
                             viewport={{ once: true }}
                             transition={{ delay: index * 0.1 }}
                             whileHover={{ y: -10, scale: 1.03 }}
-                            className="bg-white p-8 rounded-3xl border border-slate-100 shadow-soft hover:shadow-premium transition-all duration-300 group"
+                            className="relative bg-white p-8 rounded-3xl border border-slate-100 shadow-soft hover:shadow-premium transition-all duration-300 group overflow-hidden"
                         >
-                            <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${service.color} flex items-center justify-center text-white mb-8 shadow-lg transform group-hover:rotate-6 transition-transform`}>
-                                {service.icon}
+                            {service.video && (
+                                <video
+                                    autoPlay
+                                    loop
+                                    muted
+                                    playsInline
+                                    className="absolute inset-0 w-full h-full object-cover"
+                                >
+                                    <source src={service.video} type="video/mp4" />
+                                </video>
+                            )}
+
+                            <div className="relative z-10">
+                                <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${service.color} flex items-center justify-center text-white mb-8 shadow-lg transform group-hover:rotate-6 transition-transform`}>
+                                    {service.icon}
+                                </div>
+                                <h3 className={`text-2xl font-bold mb-4 transition-colors ${service.darkText ? 'text-dark' : (service.video ? 'text-white' : 'text-dark group-hover:text-secondary')}`}>
+                                    {service.title}
+                                </h3>
+                                <p className={`mb-8 leading-relaxed transition-colors ${service.darkText ? 'text-slate-800' : (service.video ? 'text-white/90' : 'text-slate-500')}`}>
+                                    {service.desc}
+                                </p>
+                                <button className={`flex items-center gap-2 font-bold transition-colors group/btn ${service.darkText ? 'text-dark hover:text-secondary' : (service.video ? 'text-white hover:text-white/80' : 'text-dark hover:text-secondary')}`}>
+                                    Read More
+                                    <ArrowRight className="w-5 h-5 group-hover/btn:translate-x-2 transition-transform" />
+                                </button>
                             </div>
-                            <h3 className="text-2xl font-bold text-dark mb-4 group-hover:text-secondary transition-colors">
-                                {service.title}
-                            </h3>
-                            <p className="text-slate-500 mb-8 leading-relaxed">
-                                {service.desc}
-                            </p>
-                            <button className="flex items-center gap-2 text-dark font-bold hover:text-secondary transition-colors group/btn">
-                                Read More
-                                <ArrowRight className="w-5 h-5 group-hover/btn:translate-x-2 transition-transform" />
-                            </button>
                         </motion.div>
                     ))}
                 </div>
@@ -84,3 +133,4 @@ const Services = () => {
 };
 
 export default Services;
+

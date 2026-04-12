@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, ChevronDown } from 'lucide-react';
 import { cn } from '../lib/utils';
 import caiLogo from '../assets/ChatGPT Image Feb 10, 2026, 04_37_51 PM.png';
@@ -7,6 +8,8 @@ import caiLogo from '../assets/ChatGPT Image Feb 10, 2026, 04_37_51 PM.png';
 const Navbar = () => {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const location = useLocation();
+    const isHomePage = location.pathname === '/';
 
     useEffect(() => {
         const handleScroll = () => {
@@ -17,12 +20,12 @@ const Navbar = () => {
     }, []);
 
     const menuItems = [
-        { name: 'Home', href: '#' },
-        { name: 'About Us', href: '#about' },
-        { name: 'Services', href: '#services' },
+        { name: 'Home', href: '/' },
+        { name: 'About Us', href: isHomePage ? '#about' : '/#about', isAnchor: true },
+        { name: 'Services', href: isHomePage ? '#services' : '/#services', isAnchor: true },
         { name: 'Pages', href: '#', hasDropdown: true },
-        { name: 'Blog', href: '#blog' },
-        { name: 'Contact', href: '#contact' },
+        { name: 'Blog', href: isHomePage ? '#blog' : '/#blog', isAnchor: true },
+        { name: 'Contact', href: '/contact' },
     ];
 
     return (
@@ -35,44 +38,59 @@ const Navbar = () => {
             )}
         >
             <div className="max-w-7xl mx-auto flex items-center justify-between">
-                {/* Logo */}
-                <div className="flex items-center gap-3">
-                    <img 
-                        src={caiLogo} 
-                        alt="CAI Logo" 
+                <Link to="/" className="flex items-center gap-3">
+                    <img
+                        src={caiLogo}
+                        alt="CAI Logo"
                         className="h-16 w-auto transition-opacity duration-300 hover:opacity-80"
                     />
-                    <span className={cn(
-                        "font-semibold tracking-wide transition-all duration-300 hover:opacity-80",
-                        isScrolled ? "text-dark" : "text-white"
-                    )}>
-                        <span className="hidden lg:inline">Cripcocode Artificial Intelligence Pvt Ltd</span>
-                        <span className="lg:hidden">Cripcocode AI Pvt Ltd</span>
-                    </span>
-                </div>
+                    <div className="relative py-1">
+                        <span className={cn(
+                            "font-semibold tracking-wide transition-all duration-300",
+                            isScrolled ? "text-dark" : "text-white"
+                        )}>
+                            Cripcocode
+                        </span>
+                        <span className="absolute bottom-0 h-0.5 premium-gradient animate-underline-expand"></span>
+                    </div>
+                </Link>
 
                 {/* Desktop Menu */}
                 <div className="hidden lg:flex items-center gap-8">
                     {menuItems.map((item) => (
                         <div key={item.name} className="relative group">
-                            <a
-                                href={item.href}
-                                className={cn(
-                                    'text-sm font-semibold flex items-center gap-1 transition-colors relative py-2',
-                                    isScrolled ? 'text-text-main hover:text-secondary' : 'text-white/90 hover:text-white'
-                                )}
-                            >
-                                {item.name}
-                                {item.hasDropdown && <ChevronDown className="w-4 h-4" />}
-                                <span className="absolute bottom-0 left-0 w-0 h-0.5 premium-gradient transition-all duration-300 group-hover:w-full"></span>
-                            </a>
+                            {item.isAnchor ? (
+                                <a
+                                    href={item.href}
+                                    className={cn(
+                                        'text-sm font-semibold flex items-center gap-1 transition-colors relative py-2',
+                                        isScrolled ? 'text-text-main hover:text-secondary' : 'text-white/90 hover:text-white'
+                                    )}
+                                >
+                                    {item.name}
+                                    {item.hasDropdown && <ChevronDown className="w-4 h-4" />}
+                                    <span className="absolute bottom-0 left-0 w-0 h-0.5 premium-gradient transition-all duration-300 group-hover:w-full"></span>
+                                </a>
+                            ) : (
+                                <Link
+                                    to={item.href}
+                                    className={cn(
+                                        'text-sm font-semibold flex items-center gap-1 transition-colors relative py-2',
+                                        isScrolled ? 'text-text-main hover:text-secondary' : 'text-white/90 hover:text-white'
+                                    )}
+                                >
+                                    {item.name}
+                                    {item.hasDropdown && <ChevronDown className="w-4 h-4" />}
+                                    <span className="absolute bottom-0 left-0 w-0 h-0.5 premium-gradient transition-all duration-300 group-hover:w-full"></span>
+                                </Link>
+                            )}
                         </div>
                     ))}
                 </div>
 
                 {/* Call to Action */}
                 <div className="hidden lg:flex items-center gap-6">
-                    <button className="btn-primary flex items-center gap-2 group">
+                    <Link to="/contact" className="btn-primary flex items-center gap-2 group">
                         Get A Quote
                         <motion.span
                             animate={{ x: [0, 5, 0] }}
@@ -80,7 +98,7 @@ const Navbar = () => {
                         >
                             →
                         </motion.span>
-                    </button>
+                    </Link>
                 </div>
 
                 {/* Mobile Menu Toggle */}
@@ -106,18 +124,29 @@ const Navbar = () => {
                     >
                         <div className="flex flex-col p-6 gap-4">
                             {menuItems.map((item) => (
-                                <a
-                                    key={item.name}
-                                    href={item.href}
-                                    className="text-lg font-semibold text-text-main py-2 border-b border-slate-50 last:border-0"
-                                    onClick={() => setIsMobileMenuOpen(false)}
-                                >
-                                    {item.name}
-                                </a>
+                                item.isAnchor ? (
+                                    <a
+                                        key={item.name}
+                                        href={item.href}
+                                        className="text-lg font-semibold text-text-main py-2 border-b border-slate-50 last:border-0"
+                                        onClick={() => setIsMobileMenuOpen(false)}
+                                    >
+                                        {item.name}
+                                    </a>
+                                ) : (
+                                    <Link
+                                        key={item.name}
+                                        to={item.href}
+                                        className="text-lg font-semibold text-text-main py-2 border-b border-slate-50 last:border-0"
+                                        onClick={() => setIsMobileMenuOpen(false)}
+                                    >
+                                        {item.name}
+                                    </Link>
+                                )
                             ))}
-                            <button className="btn-primary w-full mt-4">
+                            <Link to="/contact" onClick={() => setIsMobileMenuOpen(false)} className="btn-primary w-full mt-4 text-center">
                                 Get A Quote
-                            </button>
+                            </Link>
                         </div>
                     </motion.div>
                 )}

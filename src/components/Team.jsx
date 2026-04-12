@@ -6,7 +6,7 @@ const team = [
     {
         name: "Cameron Williamson",
         role: "Founder & CEO",
-        image: "https://images.unsplash.com/photo-1519085185750-740717273a21?auto=format&fit=crop&q=80&w=400"
+        image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=400"
     },
     {
         name: "Leslie Alexander",

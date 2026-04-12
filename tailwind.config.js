@@ -26,6 +26,7 @@ export default {
                 'float': 'float 6s ease-in-out infinite',
                 'float-slow': 'float 8s ease-in-out infinite',
                 'pulse-soft': 'pulse-soft 4s ease-in-out infinite',
+                'underline-expand': 'underline-expand 2.5s ease-in-out infinite',
             },
             keyframes: {
                 float: {
@@ -35,6 +36,10 @@ export default {
                 'pulse-soft': {
                     '0%, 100%': { opacity: 1, scale: 1 },
                     '50%': { opacity: 0.8, scale: 1.05 },
+                },
+                'underline-expand': {
+                    '0%, 100%': { width: '0', left: '50%' },
+                    '50%': { width: '100%', left: '0' },
                 }
             }
         },

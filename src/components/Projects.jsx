@@ -6,7 +6,7 @@ const projects = [
     {
         title: "Backup & Recovery",
         category: "Security",
-        image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc51?auto=format&fit=crop&q=80&w=800",
+        image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=100&w=1600&h=1200",
     },
     {
         title: "Data Analysis",

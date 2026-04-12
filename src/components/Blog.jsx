@@ -22,7 +22,7 @@ const blogs = [
         category: "Data Science",
         date: "March 10, 2024",
         author: "Admin",
-        image: "https://images.unsplash.com/photo-1504868584819-f8eec596a77e?auto=format&fit=crop&q=80&w=800"
+        image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800"
     }
 ];
 

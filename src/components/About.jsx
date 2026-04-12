@@ -40,20 +40,22 @@ const About = () => {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                 >
-                    <span className="text-secondary font-bold uppercase tracking-widest text-sm mb-4 block">About Infotek</span>
+                    <span className="text-secondary font-bold uppercase tracking-widest text-sm mb-4 block">ABOUT Cripcocode Artificial Intelligence Pvt Ltd</span>
                     <h2 className="text-4xl lg:text-5xl font-black text-dark mb-6 leading-tight">
-                        We Can Clients With The <br />
-                        <span className="text-gradient">About Solution</span>
+                        Digital & AI-Driven <br />
+                        <span className="text-gradient">Solutions</span>
                     </h2>
                     <p className="text-slate-600 mb-8 leading-relaxed text-lg">
-                        It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters.
+                        Cripcocode Artificial Intelligence Pvt Ltd is a forward-thinking IT company providing Web Development, App Development, AI Solutions, Digital Marketing, Graphics Design, E-commerce, SEO and AEO Services. We help businesses build strong digital presence with innovative technology, creative strategy, and performance-focused solutions.
                     </p>
 
                     <div className="space-y-4 mb-10">
                         {[
-                            "Branding and Design Identity",
-                            "Web Site Marketing Solutions",
-                            "Unlimited Download Data"
+                            "Custom Web & App Development",
+                            "AI-Powered Smart Solutions",
+                            "Result-Driven Digital Marketing",
+                            "SEO & AEO Optimization",
+                            "Creative Branding & Design"
                         ].map((item, index) => (
                             <motion.div
                                 key={index}

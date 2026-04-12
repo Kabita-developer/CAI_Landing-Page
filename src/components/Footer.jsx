@@ -12,12 +12,15 @@ const Footer = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-20">
                     {/* About Column */}
                     <div className="space-y-8">
-                        <div className="flex items-center gap-2">
-                            <img 
-                                src={caiLogo} 
-                                alt="CAI Logo" 
+                        <div className="flex items-center gap-3">
+                            <img
+                                src={caiLogo}
+                                alt="CAI Logo"
                                 className="h-12 w-auto"
                             />
+                            <span className="text-white font-semibold text-lg tracking-wide capitalize">
+                                cripcocode artificial intelligence pvt ltd
+                            </span>
                         </div>
                         <p className="text-slate-400 leading-relaxed">
                             We provide cutting-edge IT solutions for modern businesses. From consultancy to development, we've got you covered.
@@ -69,7 +72,7 @@ const Footer = () => {
                                 </div>
                                 <div>
                                     <p className="text-sm text-slate-500 font-bold uppercase mb-1">Office Address</p>
-                                    <p className="text-white">123 Tech Avenue, New York, NY 10001</p>
+                                    <p className="text-white">74/2 Incinerator Road, Lp 81/5/1/1, Dum Dum Cant, Nagerbazar, Kolkata, West Bengal, India, 700028</p>
                                 </div>
                             </div>
                             <div className="flex gap-4">
@@ -78,7 +81,7 @@ const Footer = () => {
                                 </div>
                                 <div>
                                     <p className="text-sm text-slate-500 font-bold uppercase mb-1">Call Us</p>
-                                    <p className="text-white">+123-555-0192</p>
+                                    <p className="text-white">+91 8617318068</p>
                                 </div>
                             </div>
                             <div className="mt-8">
